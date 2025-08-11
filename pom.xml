@@ -4,7 +4,7 @@
   <groupId>net.banglalink.apihub</groupId>
   <artifactId>custom-partitioner</artifactId>
   <packaging>jar</packaging>
-  <version>1.0.0</version>
+  <version>2.0.0</version>
   <name>custom-partitioner</name>
   <url>http://maven.apache.org</url>
 <properties>
@@ -23,6 +23,11 @@
         <artifactId>kafka-clients</artifactId>
         <version>3.8.0</version>
     </dependency>
+      <dependency>
+          <groupId>org.slf4j</groupId>
+          <artifactId>slf4j-api</artifactId>
+          <version>1.7.36</version>
+      </dependency>
   </dependencies>
 <!--    add shade plugin to buil fat jar-->
     <build>
@@ -40,11 +45,25 @@
                             <artifactSet>
                                 <includes>
                                     <include>org.apache.kafka:kafka-clients</include>
+                                    <include>org.slf4j:slf4j-api</include>
                                 </includes>
                             </artifactSet>
+<!--                            <transformers>-->
+<!--                                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">-->
+<!--                                    <mainClass>net.banglalink.apihub.KafkaPartitionHealthCheck</mainClass>-->
+<!--                                </transformer>-->
+<!--                            </transformers>-->
                         </configuration>
                     </execution>
                 </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <source>16</source>
+                    <target>16</target>
+                </configuration>
             </plugin>
         </plugins>
     </build>
